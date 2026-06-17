@@ -1,11 +1,5 @@
 local lastToggleTime = 0
 
-local function debugPrint(message)
-    if Config.Debug then
-        print("[door-lock] " .. tostring(message))
-    end
-end
-
 local function notify(text)
     if type(text) ~= "string" then
         text = tostring(text)
@@ -57,7 +51,7 @@ local function toggleDoorState(model, coords, currentState)
     local locked = currentState ~= 1
 
     SetStateOfClosestDoorOfType(model, coords.x, coords.y, coords.z, locked, 0.0, false)
-    debugPrint(string.format("Door %s locked=%s", tostring(model), tostring(locked)))
+    Utils.debugPrint(string.format("Door %s locked=%s", tostring(model), tostring(locked)))
 
     if locked then
         notify("Door locked.")
@@ -71,7 +65,7 @@ RegisterNetEvent('doorlock:notify', function(message)
 end)
 
 RegisterNetEvent('doorlock:performToggle', function(model, coords, currentState)
-    if not model or not coords then
+    if not Utils.validateDoorParams(model, coords) then
         notify("Unable to toggle door state.")
         return
     end
