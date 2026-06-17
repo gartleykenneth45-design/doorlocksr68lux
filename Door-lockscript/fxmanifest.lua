@@ -5,12 +5,16 @@ author 'GitHub Copilot'
 description 'FiveM door lock system with Discord role permissions and E keybind'
 version '1.0.0'
 
-client_scripts {
+shared_scripts {
     'config.lua',
+    'shared/utils.lua'
+}
+
+client_scripts {
     'client.lua'
 }
 
 server_scripts {
-    'config.lua',
+    'server/helpers.lua',
     'server.lua'
 }
